@@ -1,0 +1,57 @@
+﻿@model IEnumerable<Eventy.Models.Reservation>
+
+@{
+    ViewBag.Title = "Réservations en Attente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Réservations en Attente</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Titre Evenement</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>CIN</th>
+            <th>Numéro</th>
+            <th>Nombre Tickets demandé</th>
+            <th>Nombre Tickets Événement</th> <!-- nouvelle colonne -->
+            <th>Nombre Tickets Restants</th>  <!-- nouvelle colonne -->
+            <th>Date Réservation</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var nombreTicketsEvenement = item.Evenement?.NombreTicket ?? 0;
+            var nombreTicketsRestants = nombreTicketsEvenement - item.NombreTicket;
+
+            <tr>
+                <td>@item.Evenement?.Titre</td> <!-- Correction ici -->
+                <td>@item.Nom</td>
+                <td>@item.Prenom</td>
+                <td>@item.CIN</td>
+                <td>@item.Num</td>
+                <td>@item.NombreTicket</td>
+                <td>@nombreTicketsEvenement</td> <!-- affichage -->
+                <td>@nombreTicketsRestants</td>   <!-- affichage -->
+                <td>@item.DateReservation.ToShortDateString()</td>
+                <td>
+                    <form asp-action="Confirmer" method="post" style="display:inline">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button class="btn btn-success btn-sm" type="submit">Confirmer</button>
+                    </form>
+                    <form asp-action="Refuser" method="post" style="display:inline">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button class="btn btn-danger btn-sm" type="submit">Refuser</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        <a href="@Url.Action("Index", "Admin")" class="btn btn-secondary">Retour à l'accueil</a>
+
+    </tbody>
+</table>
+

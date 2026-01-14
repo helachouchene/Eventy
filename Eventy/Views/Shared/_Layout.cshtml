@@ -1,0 +1,64 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+
+@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    bool isLoginOrRegister = currentController == "Account" && (currentAction == "Login" || currentAction == "Register");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Eventy</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Eventy.styles.css" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="container mt-3">
+
+        @* Menu affiché uniquement sur les pages Login/Register *@
+        @if (isLoginOrRegister)
+        {
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <a class="btn btn-outline-secondary" asp-controller="Home" asp-action="Index">🏠 Accueil</a>
+
+                <div>
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-outline-danger">🚪 Se déconnecter</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-outline-primary me-2" asp-controller="Account" asp-action="Login">🔐 Connexion</a>
+                        <a class="btn btn-outline-success" asp-controller="Account" asp-action="Register">📝 Créer un compte</a>
+                    }
+                </div>
+            </div>
+        }
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted mt-5">
+        <div class="container">
+            &copy; 2025 - Eventy - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Ajoute Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container mt-4">
+    <h2>Dashboard Admin 📊</h2>
+    <a href="@Url.Action("Index", "Admin")" class="btn btn-secondary"> Retour à l'accueil</a>
+
+
+    <!-- Cartes chiffrées -->
+    <div class="row mt-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-header">Total Clients</div>
+                <div class="card-body">
+                    <h5 class="card-title">@ViewBag.ClientCount</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-header">Total Partenaires</div>
+                <div class="card-body">
+                    <h5 class="card-title">@ViewBag.PartnerCount</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-header">Réservations Acceptées</div>
+                <div class="card-body">
+                    <h5 class="card-title">@ViewBag.ReservationAcceptedCount</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-header">Événements Acceptés</div>
+                <div class="card-body">
+                    <h5 class="card-title">@ViewBag.EventAcceptedCount</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Graphiques -->
+    <div class="row mt-5">
+        <!-- Graphique en barres -->
+        <div class="col-md-6">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Statistiques générales 📊</h5>
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diagramme circulaire -->
+        <div class="col-md-6">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Répartition 👥</h5>
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Récupérer les données depuis Razor
+    const clientCount = @ViewBag.ClientCount;
+    const partnerCount = @ViewBag.PartnerCount;
+    const reservationAcceptedCount = @ViewBag.ReservationAcceptedCount;
+    const eventAcceptedCount = @ViewBag.EventAcceptedCount;
+
+    // Bar Chart
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Clients', 'Partenaires', 'Réservations', 'Événements'],
+            datasets: [{
+                label: 'Nombre',
+                data: [clientCount, partnerCount, reservationAcceptedCount, eventAcceptedCount],
+                backgroundColor: [
+                    'rgba(0, 123, 255, 0.7)',
+                    'rgba(40, 167, 69, 0.7)',
+                    'rgba(255, 193, 7, 0.7)',
+                    'rgba(23, 162, 184, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(0, 123, 255, 1)',
+                    'rgba(40, 167, 69, 1)',
+                    'rgba(255, 193, 7, 1)',
+                    'rgba(23, 162, 184, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // Pie Chart
+    const pieCtx = document.getElementById('pieChart').getContext('2d');
+    new Chart(pieCtx, {
+        type: 'pie',
+        data: {
+            labels: ['Clients', 'Partenaires', 'Réservations', 'Événements'],
+            datasets: [{
+                label: 'Répartition',
+                data: [clientCount, partnerCount, reservationAcceptedCount, eventAcceptedCount],
+                backgroundColor: [
+                    'rgba(0, 123, 255, 0.7)',
+                    'rgba(40, 167, 69, 0.7)',
+                    'rgba(255, 193, 7, 0.7)',
+                    'rgba(23, 162, 184, 0.7)'
+                ],
+                borderWidth: 1
+            }]
+        }
+    });
+
+</script>

@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Eventy.Models.Event>
+@{
+    ViewBag.Title = "Liste des événements";
+}
+
+<h2>Liste des événements</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Date</th>
+            <th>Prix</th>
+            <th>Lieu</th>
+            <!-- Ajoute d'autres colonnes selon ton modèle -->
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Titre</td>
+                <td>@item.Date.ToShortDateString()</td>
+                <td>@item.Prix</td>
+                <td>@item.Lieu</td>
+                <!-- Autres colonnes -->
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a class="btn btn-warning" href="/creer-evenement">Créer un nouvel événement</a>

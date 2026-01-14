@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 50">
+	<style>
+		.letter {
+		font-family: 'Arial', sans-serif;
+		font-size: 40px;
+		font-weight: bold;
+		}
+		.letter-1 { fill: yellow; }
+		.letter-2 { fill: pink; }
+		.letter-3 { fill: lightgreen; }
+		.letter-4 { fill: orange; }
+		.letter-5 { fill: cyan; }
+		.letter-6 { fill: purple; }
+	</style>
+	<text x="10" y="40" class="letter letter-1">E</text>
+	<text x="40" y="40" class="letter letter-2">v</text>
+	<text x="70" y="40" class="letter letter-3">e</text>
+	<text x="100" y="40" class="letter letter-4">n</text>
+	<text x="130" y="40" class="letter letter-5">t</text>
+	<text x="160" y="40" class="letter letter-6">y</text>
+</svg>

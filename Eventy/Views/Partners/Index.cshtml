@@ -1,0 +1,88 @@
+﻿@model IEnumerable<Eventy.Models.Partner>
+@{
+    ViewData["Title"] = "Liste des Partenaires";
+}
+
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="#">Eventy - Partenaires</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link active" asp-controller="Partners" asp-action="Index">Liste des partenaires</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Partners" asp-action="PartAcc">Espace partenaire</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <h2 class="mb-4">Liste des partenaires</h2>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nom Commercial</th>
+                    <th>Adresse</th>
+                    <th>Capital Social</th>
+                    <th>Logo</th>
+                    <th>Date de création</th>
+                    <th>Événements sponsorisés</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var partner in Model)
+                {
+                    <tr>
+                        <td>@partner.NomCommercial</td>
+                        <td>@partner.Adresse</td>
+                        <td>@partner.CapitalSocial.ToString("C")</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(partner.Image))
+                            {
+                                <img src="~/uploads/@partner.Image" alt="Logo" width="50" height="50" class="img-thumbnail" />
+                            }
+                            else
+                            {
+                                <span>Pas de logo</span>
+                            }
+                        </td>
+                        <td>@partner.DateCreation.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            @if (partner.Evenements != null && partner.Evenements.Any())
+                            {
+                                <ul class="list-unstyled">
+                                    @foreach (var evenement in partner.Evenements)
+                                    {
+                                        <li>@evenement.Titre</li>
+                                    }
+                                </ul>
+                            }
+                            else
+                            {
+                                <span>Aucun événement</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <a href="@Url.Action("Index", "Admin")" class="btn btn-secondary"> Retour à l'accueil</a>
+
+        </table>
+
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            Aucun partenaire n'est enregistré pour le moment.
+        </div>
+    }
+</div>

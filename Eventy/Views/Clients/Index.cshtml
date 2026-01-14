@@ -1,0 +1,27 @@
+﻿@model List<Eventy.Controllers.ClientViewModel>
+
+@{
+    ViewBag.Title = "Liste des Clients";
+}
+
+<h2 class="text-center mb-4">Liste des Clients</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Email</th>
+            <th>Rôle</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var client in Model)
+        {
+            <tr>
+                <td>@client.Email</td>
+                <td>@client.Role</td>
+            </tr>
+        }
+        <a href="@Url.Action("Index", "Admin")" class="btn btn-secondary">Retour à l'accueil</a>
+
+    </tbody>
+</table>

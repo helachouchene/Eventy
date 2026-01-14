@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Eventy.Models.Reservation>
+
+@{
+    ViewBag.Title = "Réservations Acceptées";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Réservations Acceptées</h2>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Titre de l'événement</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>CIN</th>
+            <th>Numéro</th>
+            <th>Nombre Tickets</th>
+            <th>Nombre Tickets Restants</th>  <!-- nouvelle colonne -->
+            <th>Date Réservation</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var nombreTicketsEvenement = item.Evenement?.NombreTicket ?? 0;
+
+            var nombreTicketsRestants = nombreTicketsEvenement - item.NombreTicket;
+
+            <tr>
+                <td>@item.Evenement?.Titre</td> <!-- Correction ici -->
+                <td>@item.Nom</td>
+                <td>@item.Prenom</td>
+                <td>@item.CIN</td>
+                <td>@item.Num</td>
+                <td>@item.NombreTicket</td>
+                <td>@nombreTicketsRestants</td>   <!-- affichage -->
+                <td>@item.DateReservation.ToShortDateString()</td>
+            </tr>
+        }
+        <a href="@Url.Action("Index", "Admin")" class="btn btn-secondary mt-3">Retour à l'accueil</a>
+
+    </tbody>
+</table>
+

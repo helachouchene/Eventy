@@ -1,0 +1,164 @@
+﻿@model Eventy.Models.Reservation
+
+@{
+    ViewBag.Title = "Créer une Réservation";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    <p class="text-muted text-end">Réservation pour : @User.Identity.Name</p>
+
+    body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    main {
+        flex: 1;
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: 50px auto;
+        padding: 30px;
+        background-color: #f9f9f9;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    footer {
+        background-color: #e3f2fd;
+        padding: 20px 0;
+        text-align: center;
+        font-size: 0.9rem;
+        border-top: 1px solid #ccc;
+    }
+
+    h2 {
+        text-align: center;
+        margin-top: 30px;
+        font-weight: bold;
+        color: #2c3e50;
+    }
+</style>
+
+<main>
+    <h2>@ViewBag.Title</h2>
+
+    <div class="form-container">
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                @TempData["Error"]
+            </div>
+        }
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach (var state in ViewData.ModelState)
+                    {
+                        foreach (var error in state.Value.Errors)
+                        {
+                            <li>@error.ErrorMessage</li>
+                        }
+                    }
+                </ul>
+            </div>
+        }
+
+        @using (Html.BeginForm("Create", "Reservations", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <!-- Important: Assurez-vous que ce champ est présent et correctement valorisé -->
+            @Html.HiddenFor(model => model.EvenementId)
+
+            <!-- Afficher l'ID de l'événement pour vérification (à supprimer en production) -->
+            <div class="alert alert-info">
+                ID de l'événement: @Model.EvenementId
+            </div>
+            <!-- ID du client (lecture seule) -->
+<div class="form-group">
+    <label for="ClientId">ID du Client</label>
+    <input asp-for="ClientId" class="form-control" readonly />
+</div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Nom, "Nom")
+                @Html.TextBoxFor(model => model.Nom, new { @class = "form-control", @placeholder = "Nom" })
+                @Html.ValidationMessageFor(model => model.Nom, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Prenom, "Prénom")
+                @Html.TextBoxFor(model => model.Prenom, new { @class = "form-control", @placeholder = "Prénom" })
+                @Html.ValidationMessageFor(model => model.Prenom, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.CIN, "CIN")
+                @Html.TextBoxFor(model => model.CIN, new { @class = "form-control", @placeholder = "CIN" })
+                @Html.ValidationMessageFor(model => model.CIN, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.Num, "Numéro de téléphone")
+                @Html.TextBoxFor(model => model.Num, new { @class = "form-control", @placeholder = "Numéro de téléphone", required = "required" })
+                @Html.ValidationMessageFor(model => model.Num, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.NombreTicket, "Nombre de tickets")
+                @Html.TextBoxFor(model => model.NombreTicket, new { @class = "form-control", @placeholder = "Nombre de tickets", required = "required", type = "number", min = "1" })
+                @Html.ValidationMessageFor(model => model.NombreTicket, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.DateReservation, "Date de réservation")
+                @Html.TextBoxFor(model => model.DateReservation, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date" })
+                @Html.ValidationMessageFor(model => model.DateReservation, "", new { @class = "text-danger" })
+            </div>
+
+            @Html.HiddenFor(model => model.Etat)
+
+            <div class="d-flex justify-content-between mt-4">
+                <button type="submit" class="btn btn-success">Passer la Réservation</button>
+                <a href="@Url.Action("Create", "Reservations")" class="btn btn-secondary">Retour à l'accueil</a>
+            </div>
+        }
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        © 2025 - Eventy - <a href="#" class="text-primary">Politique de confidentialité</a>
+    </div>
+</footer>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Pour vérifier que l'ID de l'événement est bien présent
+            console.log("EvenementId: " + $("#EvenementId").val());
+
+            // Pour afficher les erreurs de validation en temps réel
+            $('form').on('submit', function () {
+                if (!$(this).valid()) {
+                    console.log("Formulaire invalide");
+                    return false;
+                }
+                return true;
+            });
+        });
+    </script>
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

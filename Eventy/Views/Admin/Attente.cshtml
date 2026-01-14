@@ -1,0 +1,48 @@
+﻿@model List<Eventy.Models.Evenement>
+
+@{
+    ViewBag.Title = "Événements en attente";
+}
+
+<h2 class="text-center my-4">Événements en attente</h2>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Titre</th>
+            <th>Date</th>
+            <th>Prix</th>
+            <th>Lieu</th>
+            <th>Description</th>
+            <th>Actions</th>
+            <th>Nombre Ticket</th>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var evenement in Model)
+        {
+            <tr>
+                <td>@evenement.Titre</td>
+                <td>@evenement.Date.ToString("dd/MM/yyyy")</td>
+                <td>@evenement.Prix.ToString("0.00") DT</td>
+                <td>@evenement.Lieu</td>
+                <td>@evenement.Description</td>
+                <td>@evenement.NombreTicket</td>
+
+                <td>
+                    <form asp-action="Accepter" asp-controller="Admin" method="post" style="display:inline">
+                        <input type="hidden" name="id" value="@evenement.Id" />
+                        <button type="submit" class="btn btn-success btn-sm">Accepter</button>
+                    </form>
+                    <form asp-action="Refuser" asp-controller="Admin" method="post" style="display:inline">
+                        <input type="hidden" name="id" value="@evenement.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm">Refuser</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+    <a href="@Url.Action("Index", "Admin")" class="btn btn-secondary">Retour à l'accueil</a>
+
+</table>

@@ -1,0 +1,36 @@
+﻿@model List<Eventy.Models.Evenement>
+
+<div class="row">
+    @foreach (var evt in Model)
+    {
+        <div class="col-lg-4 col-sm-6 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-img-top">
+                    @if (evt.ImageData != null)
+                    {
+                        var imageBase64 = Convert.ToBase64String(evt.ImageData);
+                        var imageSrc = $"data:image/jpeg;base64,{imageBase64}";
+                        <img src="@imageSrc" class="img-fluid" style="height: 200px; object-fit: cover;" />
+                    }
+                    else
+                    {
+                        <img src="https://via.placeholder.com/350x200" class="img-fluid" />
+                    }
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">@evt.Titre</h5>
+                    <p class="card-text">
+                        <strong>Lieu :</strong> @evt.Lieu<br />
+                        <strong>Prix :</strong> @evt.Prix TND<br />
+                        <strong>Date :</strong> @evt.Date.ToShortDateString()
+                    </p>
+                    <p class="card-text">@evt.Description</p>
+                    <div class="d-flex justify-content-between">
+                        <a href="#" class="btn btn-secondary btn-sm">Fermer</a>
+                        <a href="@Url.Action("Reserver", "Evenement", new { id = evt.Id })" class="btn btn-primary btn-sm">Réserver</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
